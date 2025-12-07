@@ -3,6 +3,7 @@ import gleam/io
 import gleam/list
 import gleam/result
 import gleam/string
+import gleamy/bench
 import utils.{type InputType}
 
 pub fn main() {
@@ -10,11 +11,11 @@ pub fn main() {
     utils.load_input(utils.Path("../input/1.txt"), "\r\n")
     |> result.unwrap([])
 
-  utils.time(fn() { pt_1(input) })
-  utils.time(fn() { pt_2(input) })
+  echo pt_1(input)
+  echo pt_2(input)
 }
 
-fn pt_1(input: List(String)) {
+fn pt_1(input: List(String)) -> Int {
   let #(accumulator, zeroes) =
     list.fold(input, #(50, 0), fn(acc, x) {
       let code = string.split(x, "")
@@ -38,10 +39,10 @@ fn pt_1(input: List(String)) {
       }
     })
 
-  echo #(accumulator, zeroes).1
+  #(accumulator, zeroes).1
 }
 
-fn pt_2(input: List(String)) {
+fn pt_2(input: List(String)) -> Int {
   let #(accumulator, zeroes) =
     list.fold(input, #(50, 0), fn(acc, x) {
       let code = string.split(x, "")
@@ -58,7 +59,7 @@ fn pt_2(input: List(String)) {
       iterate(acc_on_wheel, offset, direction, acc)
     })
 
-  echo #(accumulator, zeroes).1
+  #(accumulator, zeroes).1
 }
 
 fn get_direction(list: List(String)) {

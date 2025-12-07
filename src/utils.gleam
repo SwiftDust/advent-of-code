@@ -6,6 +6,7 @@ import gleam/io
 import gleam/list
 import gleam/result
 import gleam/string
+import gleam/time/duration
 import gleam/time/timestamp
 import gleam/uri
 import simplifile
@@ -40,15 +41,4 @@ fn parse_file(
     Error(err) ->
       Error("Failed to read file: " <> simplifile.describe_error(err))
   }
-}
-
-pub fn time(f: fn() -> _) {
-  let start = timestamp.unix_epoch
-  let result = f()
-  let end = timestamp.unix_epoch
-  echo "Time taken: "
-    <> float.to_string(
-      timestamp.to_unix_seconds(end) -. timestamp.to_unix_seconds(start),
-    )
-    <> "ms"
 }
