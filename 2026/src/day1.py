@@ -3,7 +3,7 @@ from collections import Counter
 
 input: list[int] = []
 
-with open("../input/1a.txt", encoding="utf-8") as file:
+with open("../input/1.txt", encoding="utf-8") as file:
     for line in file:
         if line != "": input.append(int(line))
 
