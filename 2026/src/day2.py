@@ -1,6 +1,5 @@
 from collections import Counter
 
-
 input: str
 coordinates = "roygbv"
 
